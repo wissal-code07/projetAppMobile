@@ -1,0 +1,27 @@
+# Secrets : ne jamais les envoyer sur GitHub
+backend/.env
+*serviceAccount*.json
+*service-account*.json
+*firebase-adminsdk*.json
+
+# Flutter
+.dart_tool/
+build/
+.flutter-plugins
+.flutter-plugins-dependencies
+local.properties
+*.iml
+.idea/
+.gradle/
+
+# Python
+__pycache__/
+.pytest_cache/
+venv/
+.venv/
+
+# Modèles IA lourds
+backend/models/*
+!backend/models/.gitkeep
+
+.DS_Store

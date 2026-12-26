@@ -1,0 +1,14 @@
+[
+  {
+    "id": "plantes",
+    "nom": "Trouve la plante",
+    "points": 10,
+    "cibles": [{"id": "daisy", "nom": "Marguerite", "image": ""}]
+  },
+  {
+    "id": "objets",
+    "nom": "Trouve l'objet",
+    "points": 10,
+    "cibles": [{"id": "chair", "nom": "Chaise", "image": ""}]
+  }
+]

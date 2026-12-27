@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "420295952506",
+    "project_id": "projet-systeme-mobile",
+    "storage_bucket": "projet-systeme-mobile.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:420295952506:android:e460b18b29f4082b3793c3",
+        "android_client_info": {
+          "package_name": "dz.usthb.projet_mobile"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCdTKjmjf443xIEy-z1dqBb-PqFI6l_adQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -1,10 +1,16 @@
+import 'package:firebase_auth/firebase_auth.dart';
+import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 
 import 'core/routes.dart';
 import 'core/theme/app_theme.dart';
+import 'firebase_options.dart';
 
-void main() {
-  // TODO(M1) : initialiser Firebase ici, après `flutterfire configure`.
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+  // Les e-mails de Firebase (mot de passe oublié) sont envoyés en français.
+  await FirebaseAuth.instance.setLanguageCode('fr');
   runApp(const ProjetApp());
 }
 
@@ -17,8 +23,8 @@ class ProjetApp extends StatelessWidget {
       title: 'Projet Mobile',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.light,
-      // TODO(M1) : ouvrir AppRoutes.home si l'utilisateur est déjà connecté.
-      initialRoute: AppRoutes.login,
+      // AuthGate choisit entre la connexion et l'accueil.
+      initialRoute: AppRoutes.root,
       routes: AppRoutes.pages,
     );
   }

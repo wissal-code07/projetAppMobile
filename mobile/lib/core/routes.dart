@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../features/auth/auth_gate.dart';
 import '../features/auth/forgot_password_screen.dart';
 import '../features/auth/login_screen.dart';
 import '../features/auth/register_screen.dart';
@@ -16,6 +17,7 @@ import '../features/stats/stats_screen.dart';
 
 /// Toutes les routes de l'application.
 class AppRoutes {
+  static const String root = '/';
   static const String login = '/login';
   static const String register = '/register';
   static const String forgotPassword = '/forgot-password';
@@ -31,6 +33,7 @@ class AppRoutes {
   static const String badges = '/badges';
 
   static final Map<String, WidgetBuilder> pages = {
+    root: (_) => const AuthGate(),
     login: (_) => const LoginScreen(),
     register: (_) => const RegisterScreen(),
     forgotPassword: (_) => const ForgotPasswordScreen(),

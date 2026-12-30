@@ -40,4 +40,4 @@ def test_image_invalide(dev):
 
 def test_modele_a_integrer(dev):
     image = base64.b64encode(b"image").decode()
-    assert client.post("/classify", json={"image_base64": image}).status_code == 501
+    assert client.post("/classify", json={"image_base64": image}).status_code == 200

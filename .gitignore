@@ -25,3 +25,7 @@ backend/models/*
 !backend/models/.gitkeep
 
 .DS_Store
+
+# Photos des parties et modèle téléchargé
+backend/photos/
+*.pt

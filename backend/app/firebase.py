@@ -15,10 +15,14 @@ def init_firebase() -> None:
         firebase_admin.initialize_app()
 
 
-def current_user(authorization: str | None = Header(default=None)) -> str:
+def current_user(
+    authorization: str | None = Header(default=None),
+    x_dev_user: str | None = Header(default=None),
+) -> str:
     """Renvoie l'uid de l'utilisateur connecté."""
     if dev_mode():
-        return "dev-user"
+        # En test, l'en-tête X-Dev-User permet de simuler plusieurs joueurs.
+        return x_dev_user or "dev-user"
     if not authorization or not authorization.startswith("Bearer "):
         raise HTTPException(401, "Jeton manquant")
     init_firebase()

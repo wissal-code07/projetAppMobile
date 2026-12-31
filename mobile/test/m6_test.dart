@@ -2,6 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:projet_mobile/features/badges/badges.dart';
 import 'package:projet_mobile/features/history/history_service.dart';
 import 'package:projet_mobile/features/leaderboard/leaderboard_service.dart';
+import 'package:projet_mobile/features/notifications/local_notification_service.dart';
 import 'package:projet_mobile/models/partie.dart';
 
 Partie partie(String jeu, int score, [int jour = 1]) => Partie(
@@ -40,5 +41,12 @@ void main() {
     expect(unlocked([partie('color', 10)]), {'debut'});
     expect(unlocked([partie('color', 100), partie('riddle', 0)]),
         {'debut', 'explorateur', 'cent', 'tresor'});
+  });
+
+  test('notification de début de partie', () {
+    const started = LocalNotificationService.gameJustStarted;
+    expect(started('attente', 'manche'), isTrue);
+    expect(started('porte', 'manche'), isFalse);
+    expect(started(null, 'manche'), isFalse);
   });
 }

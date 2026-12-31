@@ -20,6 +20,7 @@ class LocalNotificationService implements NotificationService {
 
   final FlutterLocalNotificationsPlugin _plugin = FlutterLocalNotificationsPlugin();
   StreamSubscription<QuerySnapshot<Map<String, dynamic>>>? _parties;
+  StreamSubscription<QuerySnapshot<Map<String, dynamic>>>? _salles;
   bool _ready = false;
   int _nextId = 0;
 
@@ -66,19 +67,23 @@ class LocalNotificationService implements NotificationService {
     );
   }
 
-  /// Pour l'écran de salle d'attente : à appeler quand la partie démarre.
+  /// Envoyée quand une salle du joueur passe de l'attente à la première manche.
   Future<void> gameStarting() =>
       show(title: 'La partie commence', body: 'Préparez votre caméra !');
 
   Future<void> _watch(User? user) async {
     await _parties?.cancel();
     _parties = null;
+    await _salles?.cancel();
+    _salles = null;
     if (user == null || !_ready) return;
     // Android 13 et plus : l'utilisateur doit accepter.
     await _plugin
         .resolvePlatformSpecificImplementation<
             AndroidFlutterLocalNotificationsPlugin>()
         ?.requestNotificationsPermission();
+
+    _watchRooms(user.uid);
 
     Set<String>? seen; // parties déjà connues
     var badges = <String>{}; // badges déjà obtenus
@@ -115,4 +120,25 @@ class LocalNotificationService implements NotificationService {
       badges = unlocked;
     }, onError: (Object e) => debugPrint('Notifications : $e'));
   }
+
+  /// Surveille les salles du joueur (`rooms/{code}`, écrites par le backend).
+  void _watchRooms(String uid) {
+    final statuts = <String, String>{}; // dernier statut connu de chaque salle
+    _salles = FirebaseFirestore.instance
+        .collection('rooms')
+        .where('joueurIds', arrayContains: uid)
+        .snapshots(includeMetadataChanges: true)
+        .listen((snapshot) {
+      if (snapshot.metadata.isFromCache) return;
+      for (final doc in snapshot.docs) {
+        final statut = doc.data()['statut'] as String? ?? '';
+        if (gameJustStarted(statuts[doc.id], statut)) gameStarting();
+        statuts[doc.id] = statut;
+      }
+    }, onError: (Object e) => debugPrint('Notifications (salles) : $e'));
+  }
+
+  /// Vrai seulement au démarrage, pas entre deux salles ni à l'ouverture.
+  static bool gameJustStarted(String? avant, String apres) =>
+      avant == 'attente' && apres == 'manche';
 }

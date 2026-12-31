@@ -9,6 +9,11 @@ service cloud.firestore {
       allow read: if request.auth != null;
       allow write: if false;
     }
+    // Salles en direct : lues par leurs joueurs, écrites par le backend.
+    match /rooms/{code} {
+      allow read: if request.auth != null && request.auth.uid in resource.data.joueurIds;
+      allow write: if false;
+    }
     match /parties/{id} {
       allow read: if request.auth != null && resource.data.uid == request.auth.uid;
       allow write: if false;

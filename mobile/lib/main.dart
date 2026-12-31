@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 import 'core/routes.dart';
 import 'core/theme/app_theme.dart';
+import 'features/notifications/local_notification_service.dart';
 import 'firebase_options.dart';
 
 Future<void> main() async {
@@ -12,6 +13,8 @@ Future<void> main() async {
   // Les e-mails de Firebase (mot de passe oublié) sont envoyés en français.
   await FirebaseAuth.instance.setLanguageCode('fr');
   runApp(const ProjetApp());
+  // Après runApp : la demande d'autorisation a besoin de l'écran.
+  LocalNotificationService.instance.start();
 }
 
 class ProjetApp extends StatelessWidget {

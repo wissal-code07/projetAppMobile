@@ -9,7 +9,7 @@ plugins {
 
 android {
     namespace = "dz.usthb.projet_mobile"
-    compileSdk = flutter.compileSdkVersion
+    compileSdk = 37
     ndkVersion = flutter.ndkVersion
 
     compileOptions {
